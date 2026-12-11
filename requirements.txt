@@ -1,0 +1,10 @@
+pytest>=8.0
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.7
+# Modelo NER (descarga pesada, solo si se usa el modo hibrido o ner):
+transformers>=4.40
+torch>=2.2
+# Siguiente entrega (archivos):
+openpyxl>=3.1.5
+defusedxml>=0.7

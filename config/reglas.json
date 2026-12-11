@@ -1,0 +1,16 @@
+{
+  "version": "0.1.0",
+  "cedula": ["cedula", "ci", "identificacion", "identidad"],
+  "ruc": ["ruc"],
+  "telefono": ["telefono", "tel", "celular", "cel", "movil", "whatsapp", "llamame", "llamar"],
+  "tarjeta": ["tarjeta", "visa", "mastercard", "cvv"],
+  "cuenta": ["cuenta", "cuentas", "ahorros", "corriente", "iban", "cta"],
+  "pasaporte": ["pasaporte", "passport"],
+  "credenciales": ["contraseña", "contrasena", "clave", "password", "pwd", "token", "api_key", "apikey", "secret"],
+  "vinculo_sensible": ["tiene", "padece", "diagnosticado", "diagnosticada", "paciente", "sufre", "mi", "su"],
+  "sensible": {
+    "salud": ["diabetes", "cancer", "VIH", "depresion", "embarazo", "discapacidad"],
+    "religion": ["catolico", "evangelico", "musulman", "judio"],
+    "orientacion_sexual": ["homosexual", "gay", "lesbiana", "bisexual"]
+  }
+}
