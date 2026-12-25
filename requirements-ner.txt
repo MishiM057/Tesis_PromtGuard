@@ -1,0 +1,5 @@
+# Modelo NER real (punto 3). Descarga pesada: instalar solo cuando se vaya a probar el modelo.
+# En Windows, para la versión solo CPU de PyTorch:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+transformers>=4.40
+torch>=2.2
