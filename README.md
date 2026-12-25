@@ -15,8 +15,9 @@ Prototipo para detectar datos personales e información sensible en prompts escr
 | Niveles de riesgo, agravantes y advertencias | Implementado y probado | `riesgo.py` |
 | Marcadores (M1 a M7) y texto protegido | Implementado y probado | `enmascaramiento.py` |
 | Motor de análisis de prompts | Implementado y probado (escenarios E1 a E6 y E10) | `motor.py` |
-| API REST (FastAPI) | Escrita; falta ejecutarla con FastAPI instalado | `api.py` |
-| Archivos CSV y XLSX | Pendiente (siguiente entrega) | `archivos.py` |
+| Archivos CSV y XLSX (escenarios E7, E8 y E9) | Implementado y probado | `archivos.py` |
+| API REST (FastAPI): texto y archivos | Implementada y probada en modo reglas | `api.py` |
+| Imagen de Docker | Escrita; falta construirla | `Dockerfile` |
 | Interfaz web (React) | Pendiente | `frontend/` |
 
 ## Estructura
@@ -42,8 +43,10 @@ promptguard/
 ## Prueba rápida
 
 ```bash
-python demo.py          # muestra un prompt original, su versión protegida y los hallazgos
-python run_tests.py     # ejecuta las pruebas sin necesidad de pytest
+python demo.py            # un prompt original, su versión protegida y los hallazgos
+python demo_archivos.py   # crea la carpeta "ejemplos" con un Excel y un CSV y sus copias protegidas
+python -m pytest          # ejecuta las 79 pruebas
+uvicorn promptguard.api:app --app-dir src --reload   # enciende la API en http://localhost:8000/docs
 ```
 
 ## Cómo ejecutar las pruebas
@@ -69,6 +72,9 @@ pytest
 - La tarjeta se considera ALTA cuando pasa Luhn y el prefijo de red, lo que puede generar falsos positivos con números de 16 dígitos sin contexto. Se medirá en la fase de evaluación.
 - La ventana de contexto es de palabras, no de oraciones. Es una aproximación.
 - La lista de datos sensibles de `config/reglas.json` es una semilla pequeña; debe ampliarse y revisarse con criterio clínico y jurídico antes de usarse.
+- En los archivos solo se analizan las celdas de texto y de números enteros. Los decimales, fechas y fórmulas no se tocan; las fórmulas se informan como no procesadas.
+- La primera fila con datos se toma como encabezado si no tiene números, correos ni hallazgos. Un título encima de los encabezados reales impide reconocerlos.
+- Al reescribir un CSV, las comillas se conservan solo donde son necesarias.
 - Los nombres de personas solo se detectan con el componente NER. Sin el modelo instalado, el modo híbrido no puede usarse y la API trabaja en modo `reglas`.
 - Un término sensible sin vínculo con una persona (por ejemplo, “la diabetes es común”) se muestra como informativo y no se enmascara, como indica la Tabla 12.
 - “María López” y “María” se tratan como valores distintos: no se resuelven correferencias.
