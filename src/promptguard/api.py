@@ -9,6 +9,7 @@ Sin esa variable, la API funciona solo en modo "reglas".
 from __future__ import annotations
 
 import os
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile
 from pydantic import BaseModel, Field
@@ -18,18 +19,26 @@ from .archivos import LIMITE_BYTES, ErrorArchivo, analizar_archivo
 from .integracion import MODOS
 from .motor import LIMITE_CARACTERES, ErrorEntrada, analizar
 
-app = FastAPI(title="PromptGuard Ecuador", version="0.3.0")
 _detector = None
 
 
 def obtener_detector():
-    """Carga el modelo una sola vez, la primera vez que se necesita."""
+    """Carga el modelo una sola vez y lo reutiliza en todas las peticiones."""
     global _detector
     ruta = os.environ.get("PROMPTGUARD_MODELO")
     if _detector is None and ruta:
         from .ner import DetectorTransformers
         _detector = DetectorTransformers(ruta)
     return _detector
+
+
+@asynccontextmanager
+async def ciclo_de_vida(_app: FastAPI):
+    obtener_detector()          # el modelo se carga al encender la API, no en la primera petición
+    yield
+
+
+app = FastAPI(title="PromptGuard Ecuador", version="0.3.0", lifespan=ciclo_de_vida)
 
 
 def _modo(modo: str | None) -> str:

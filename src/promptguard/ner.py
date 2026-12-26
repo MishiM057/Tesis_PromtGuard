@@ -55,7 +55,11 @@ class DetectorTransformers:
 
     def _ventanas(self, texto: str) -> list[tuple[int, int]]:
         """Divide el texto en rangos de caracteres que caben en la ventana del modelo."""
-        offsets = self.tokenizer(texto, add_special_tokens=False, return_offsets_mapping=True)["offset_mapping"]
+        # Cada token ocupa al menos un byte: un texto corto cabe entero y no hace falta tokenizarlo dos veces.
+        if len(texto.encode("utf-8")) <= self.max_tokens:
+            return [(0, len(texto))]
+        offsets = self.tokenizer(texto, add_special_tokens=False, return_offsets_mapping=True,
+                                 verbose=False)["offset_mapping"]
         if len(offsets) <= self.max_tokens:
             return [(0, len(texto))]
         rangos, paso = [], self.max_tokens - self.solape
@@ -67,6 +71,8 @@ class DetectorTransformers:
         return rangos
 
     def detectar(self, texto: str) -> list[EntidadNER]:
+        if not any(c.isalpha() for c in texto):
+            return []                     # sin letras no puede haber nombres: se evita ejecutar el modelo
         mejores: dict[tuple[str, int, int], float] = {}
         for desde, hasta in self._ventanas(texto):
             for ent in self._pipeline(texto[desde:hasta]):
@@ -79,10 +85,27 @@ def _etiqueta_base(etiqueta: str) -> str:
     return etiqueta.split("-")[-1].upper()
 
 
+def _limpiar(texto: str, entidades: list[EntidadNER]) -> list[EntidadNER]:
+    """Recorta espacios y signos de los extremos y descarta las personas que son solo un título."""
+    limpias = []
+    for ent in entidades:
+        inicio, fin = ent.inicio, ent.fin
+        while inicio < fin and not texto[inicio].isalnum():
+            inicio += 1
+        while fin > inicio and not texto[fin - 1].isalnum():
+            fin -= 1
+        if fin <= inicio:
+            continue
+        if _ETIQUETAS.get(_etiqueta_base(ent.etiqueta)) == "NOMBRE" and normalizar(texto[inicio:fin]) in TRATAMIENTOS:
+            continue                          # "Ing", "Sr"... no son nombres; su puntaje no debe contar
+        limpias.append(EntidadNER(ent.etiqueta, inicio, fin, ent.puntaje))
+    return limpias
+
+
 def _unir_personas(texto: str, entidades: list[EntidadNER]) -> list[EntidadNER]:
     """Une entidades PER contiguas (separadas solo por espacios), como 'Juan' + 'Pérez'."""
     unidas: list[EntidadNER] = []
-    for ent in sorted(entidades, key=lambda e: e.inicio):
+    for ent in sorted(_limpiar(texto, entidades), key=lambda e: e.inicio):
         previa = unidas[-1] if unidas else None
         if (previa and _ETIQUETAS.get(_etiqueta_base(ent.etiqueta)) == "NOMBRE"
                 and _ETIQUETAS.get(_etiqueta_base(previa.etiqueta)) == "NOMBRE"

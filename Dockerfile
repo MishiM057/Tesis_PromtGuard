@@ -13,14 +13,14 @@ RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/wh
  && pip install --no-cache-dir -r requirements.txt -r requirements-ner.txt
 
 # El modelo NER se descarga una sola vez, al construir la imagen.
-RUN python -c "from huggingface_hub import snapshot_download; \
-snapshot_download('PlanTL-GOB-ES/roberta-base-bne-capitel-ner-plus', local_dir='/app/modelo')"
+COPY descargar_modelo.py .
+RUN python descargar_modelo.py /app/modelos/ner
 
 COPY config/ config/
 COPY src/ src/
 
 # Sin descargas durante la ejecución.
-ENV PROMPTGUARD_MODELO=/app/modelo \
+ENV PROMPTGUARD_MODELO=/app/modelos/ner \
     HF_HUB_OFFLINE=1 \
     TRANSFORMERS_OFFLINE=1
 

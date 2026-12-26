@@ -160,3 +160,12 @@ def test_ner_une_nombres_contiguos_y_quita_tratamientos():
 def test_sensible_sin_vinculo_es_informativo():
     r = analizar("La diabetes es una enfermedad común", modo="reglas")
     assert r.texto_protegido == "La diabetes es una enfermedad común"
+
+
+def test_titulo_separado_no_baja_la_confianza_del_nombre():
+    # Salida real del modelo BERTIN para esta frase (estrategia "simple").
+    t = "La Ing. Patricia Guamán aprobó el informe de Diego Salazar."
+    ents = [EntidadNER("PER", 3, 6, 0.587), EntidadNER("PER", 6, 23, 0.862), EntidadNER("PER", 45, 58, 0.999)]
+    hall = entidades_a_hallazgos(t, ents)
+    assert [(h.fragmento, h.confianza, h.certeza) for h in hall] == [
+        ("Patricia Guamán", 0.862, "ALTA"), ("Diego Salazar", 0.999, "MEDIA")]

@@ -160,6 +160,7 @@ def _analizar_hoja(nombre: str, filas: list[list[_Celda | None]], modo: str, det
     celdas: list[_Celda] = []
     encabezados: dict[int, str] = {}
     hay_encabezado = False
+    revisada = None
     # El encabezado candidato es la primera fila que tiene algún valor.
     k = next((i for i, fila in enumerate(filas) if any(fila)), None)
     if k is not None:
@@ -174,15 +175,18 @@ def _analizar_hoja(nombre: str, filas: list[list[_Celda | None]], modo: str, det
                 encabezados = {c.columna: c.texto for c in candidatas}
                 for c in candidatas:
                     c.hallazgos = []
+            else:
+                revisada = k
     tipos = {col: tipo_columna(enc, cfg) for col, enc in encabezados.items()}
     for i, fila in enumerate(filas):
+        if i == k and hay_encabezado:
+            continue
         for celda in fila:
             if celda is None:
                 continue
-            if i == k and hay_encabezado:
-                continue
-            celda.hallazgos = _analizar_celda(celda, encabezados.get(celda.columna), tipos.get(celda.columna),
-                                              modo, detector, cfg, enmascarar_entidades, tipo_archivo)
+            if i != revisada:
+                celda.hallazgos = _analizar_celda(celda, encabezados.get(celda.columna), tipos.get(celda.columna),
+                                                  modo, detector, cfg, enmascarar_entidades, tipo_archivo)
             celdas.append(celda)
     return celdas, hay_encabezado
 

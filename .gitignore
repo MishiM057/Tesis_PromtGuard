@@ -1,5 +1,36 @@
-__pycache__/
-*.pyc
+
+# Entornos virtuales
+venv/
 .venv/
+env/
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
 .pytest_cache/
+
+# Variables de entorno y secretos
+.env
+.env.*
+
+# Archivos temporales
+*.log
+*.tmp
+
+# Archivos de carga de usuarios
+uploads/
+temp/
+
+# Archivos del editor
+.vscode/
+.idea/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos generados por demo_archivos.py
 ejemplos/
+
+# Modelo NER descargado (pesa cientos de MB)
+modelos/
