@@ -1,0 +1,121 @@
+Nombre;Cédula;Celular;Correo;Ciudad;Compras;Observación
+Sofía Chávez;1723111470;0960147095;schavez@example.org;Manta;477,72;
+Daniela Ruiz;1536359233;0922654460;druiz@example.org;Manta;480,12;Pago puntual
+Wilson Andrade;1814029680;0927594937;wandrade@example.com;Cuenca;584,86;Su hijo tiene cáncer
+Miguel Toapanta;1956122921;0930505095;miguel.toapanta@example.net;Manta;569,21;
+Sofía Yánez;0951268150;0912314395;sofia52@example.com;Loja;403,19;Pago puntual
+Mónica Zambrano;1318625512;0997869981;monica.zambrano@example.com;Quito;329,19;Entrega en oficina
+Édison Andrade;0528221740;0983587606;eandrade@example.net;Riobamba;464,83;Su hijo padece epilepsia
+Nathaly Quishpe;0134344175;0953624489;nquishpe@example.net;Loja;200,22;Pago puntual
+Gabriela Chávez;0332827120;0956922769;gchavez@example.net;Riobamba;759,86;
+Verónica Espinoza;2439024478;0998212765;veronica.espinoza@example.net;Quito;68,04;Su hijo vive con VIH
+Carolina Chiluisa;0214612855;0960453523;carolina.chiluisa@example.com;Guayaquil;858,01;Cliente frecuente
+Wilson Peñafiel;0917077414;0968720690;wpenafiel@example.com;Quito;303,84;Su hijo tiene discapacidad auditiva
+Jorge Muñoz;;0936076727;jorge42@example.com;Quito;39,83;Factura con RUC 2258114715001
+Santiago Espinoza;1453554121;0998465438;sespinoza@example.org;Riobamba;454,27;Entrega en oficina
+Rosa Guamán;1405144039;0916323836;rosa28@example.net;Manta;517,95;Su hijo tiene discapacidad visual
+Édison Morales;1414300663;0964437852;emorales@example.net;Riobamba;121,44;Factura con RUC 1240015642001
+Byron Guamán;1943463032;0920489573;bguaman@example.org;Ibarra;638,92;Cliente frecuente
+Carolina Salazar;2433571698;0931619437;csalazar@example.org;Riobamba;400,63;Llamar en la tarde
+Pablo Chávez;2313427375;0992008036;pablo.chavez@example.com;Ibarra;505,44;Llamar en la tarde
+Lucía Espinoza;1946577614;0905469087;lucia17@example.com;Riobamba;791,38;Entrega en oficina
+Patricia Muñoz;2120010109;0956786130;pmunoz@example.com;Loja;818,39;
+Nathaly Córdova;2316053608;0937995132;nathaly97@example.net;Ambato;858,65;Llamar en la tarde
+María Muñoz;1749620769;0990682465;maria.munoz@example.com;Guayaquil;681,80;Llamar en la tarde
+Carlos Paredes;0751719485;0926572106;carlos85@example.com;Ibarra;511,96;Cliente frecuente
+José Villacís;0933727992;0958466921;jose.villacis@example.com;Quito;689,03;Su hijo tiene discapacidad auditiva
+Patricia Zambrano;1925787192;;patricia.zambrano@example.org;Ambato;317,81;Entrega en oficina
+Paola Jaramillo;0407802594;0945793581;paola.jaramillo@example.org;Loja;538,00;Pago puntual
+Esteban Cevallos;1326381090;;ecevallos@example.com;Riobamba;45,68;Cliente frecuente
+Jessica Zambrano;1934592542;0981419800;jessica65@example.net;Cuenca;78,67;Pago puntual
+Byron Ruiz;1512554484;0943974869;byron57@example.net;Loja;663,73;
+Kevin Tenesaca;3027995822;0970131025;kevin62@example.net;Machala;545,85;Factura con RUC 2202010431001
+Marco Morales;1649607585;0909590290;marco.morales@example.net;Quito;688,25;Factura con RUC 0649368172001
+Diego Quishpe;2002639538;0951460898;diego63@example.net;Ambato;438,47;Pago puntual
+Ramiro Bravo;0233096544;0965876667;ramiro98@example.net;Guayaquil;322,97;Su hijo sufre depresión
+Kevin Guamán;1517936835;0986257332;kevin32@example.org;Ibarra;820,21;
+Kevin Naranjo;3020246157;0906526203;kevin53@example.com;Loja;312,45;
+Belén Chiluisa;;0951491795;belen71@example.net;Ambato;434,29;Entrega en oficina
+Rosa Córdova;2239460997;0977003760;rcordova@example.org;Quito;211,25;Pago puntual
+Ximena Ruiz;2241641568;0931049873;ximena58@example.net;Cuenca;520,02;Entrega en oficina
+José Bravo;2205645571;0954699791;jose39@example.org;Riobamba;601,39;Factura con RUC 1242174561001
+Andrea Chiluisa;2342461098;0937439803;andrea.chiluisa@example.net;Guayaquil;891,04;Llamar en la tarde
+Daniela Cajamarca;1159422631;0927617315;dcajamarca@example.net;Loja;756,35;Factura con RUC 0649718251001
+María Toapanta;0138284013;0942172400;maria73@example.net;Ibarra;176,58;Pago puntual
+Jorge Quishpe;1228934947;0919068525;jorge2@example.net;Riobamba;720,69;Su hijo padece diabetes
+Gabriela Peñafiel;0430686121;0923145895;gabriela99@example.net;Guayaquil;813,20;Factura con RUC 0525305801001
+Byron Cajamarca;0939957692;0918897646;byron65@example.com;Riobamba;815,68;Su hijo padece diabetes
+Ramiro Chiluisa;1934417781;0969431474;ramiro34@example.net;Quito;685,58;Pago puntual
+Pablo Zambrano;3042073449;0942309775;pzambrano@example.com;Cuenca;758,37;Factura con RUC 2032414720001
+Sofía Córdova;0729630467;;sofia1@example.org;Riobamba;139,64;Pago puntual
+Édison Vélez;0504793431;0939085388;edison.velez@example.net;Loja;171,81;Cliente frecuente
+Wilson Ruiz;1304834607;0900402647;;Ibarra;564,96;Cliente frecuente
+Fernando Ruiz;1641608441;0901421712;fernando.ruiz@example.com;Manta;226,05;Llamar en la tarde
+Fernanda Andrade;;0966335267;fernanda84@example.net;Guayaquil;605,99;
+Daniela Peñafiel;2155387257;0961134822;daniela37@example.org;Ambato;339,07;Cliente frecuente
+Andrea Jaramillo;0542537311;0982499559;ajaramillo@example.net;Guayaquil;774,60;Su hijo tiene discapacidad auditiva
+Nathaly Ruiz;1918104074;0987494864;nruiz@example.net;Quito;380,34;Pago puntual
+Mónica Pazmiño;3023274487;0949433848;;Ibarra;309,07;
+Fernanda Ortiz;2047494386;0922087063;fernanda28@example.com;Manta;221,18;Cliente frecuente
+Fernando Villacís;;0991278193;fernando.villacis@example.com;Ambato;356,77;Cliente frecuente
+Diego Cevallos;1426638407;0947971061;diego.cevallos@example.com;Riobamba;588,79;Entrega en oficina
+Lucía Cevallos;1412973313;0949798487;lucia.cevallos@example.com;Loja;448,34;Entrega en oficina
+Belén Jaramillo;1449400454;0934623945;belen27@example.net;Loja;817,33;Entrega en oficina
+Fernando Cevallos;1958767277;0900502701;fernando.cevallos@example.org;Guayaquil;80,10;Factura con RUC 0531158236001
+Miguel Bravo;1222120840;0925429083;miguel.bravo@example.org;Riobamba;388,19;Factura con RUC 2008999035001
+María Morales;0624715892;0937322654;mmorales@example.org;Machala;829,80;Entrega en oficina
+Verónica Zambrano;0243079266;0989739150;veronica12@example.com;Guayaquil;620,97;
+Ximena Naranjo;1137981559;0922665654;xnaranjo@example.net;Machala;587,06;Su hijo tiene discapacidad auditiva
+Édison Cevallos;1949565053;0959596088;edison.cevallos@example.net;Ambato;720,11;Su hijo vive con VIH
+Sofía Cevallos;0638887869;0943331285;sofia.cevallos@example.com;Cuenca;814,96;Factura con RUC 0914500590001
+Andrea Bravo;1640043202;0984946385;abravo@example.org;Quito;123,76;Llamar en la tarde
+Belén Cajamarca;1712556099;0907024507;belen.cajamarca@example.org;Manta;655,01;Llamar en la tarde
+Lucía Tenesaca;0947806626;;lucia.tenesaca@example.net;Machala;105,76;Llamar en la tarde
+Paola Chávez;1621230489;0984264741;paola.chavez@example.net;Ambato;627,10;Su hijo está en situación migratoria irregular
+Miguel Zambrano;1909243170;;mzambrano@example.net;Riobamba;652,01;Pago puntual
+Marco Villacís;0122743743;0934604490;marco88@example.net;Ibarra;632,13;Factura con RUC 0813772993001
+Verónica Toapanta;0656385879;0996105525;veronica.toapanta@example.com;Guayaquil;8,43;
+Carlos Ortiz;2119492797;0934006429;cortiz@example.org;Guayaquil;842,23;Factura con RUC 1243148101001
+Ximena Cevallos;1239137191;0996284273;ximena82@example.com;Ibarra;757,36;
+Santiago Chávez;2227013881;0962332416;santiago52@example.org;Manta;679,49;Factura con RUC 1028180865001
+Daniela Salazar;0356906560;0933034184;daniela31@example.org;Quito;800,53;Su hijo está en situación migratoria irregular
+María Toapanta;1809721291;0902638796;maria.toapanta@example.net;Guayaquil;356,19;Factura con RUC 0345162572001
+Lucía Ruiz;1727558742;0903506433;lruiz@example.net;Machala;281,12;Su hijo tiene discapacidad visual
+José Muñoz;1231158534;0981823994;jmunoz@example.org;Machala;769,38;Entrega en oficina
+Andrea Jaramillo;0808952279;0902600200;andrea54@example.com;Quito;324,37;Cliente frecuente
+Verónica Tenesaca;0458208709;0942714150;;Ibarra;261,86;Pago puntual
+Belén Ruiz;2324830682;0906031650;belen6@example.org;Manta;215,29;
+Wilson Toapanta;1637298140;0930493420;wtoapanta@example.org;Manta;80,54;Su hijo padece epilepsia
+Kevin Vélez;1048567976;0948067165;kevin7@example.net;Machala;158,71;Llamar en la tarde
+María Cevallos;1017094994;0913886010;maria67@example.org;Quito;242,08;Pago puntual
+Carolina Cevallos;1359860184;0953687525;ccevallos@example.net;Quito;461,30;Cliente frecuente
+Daniela Guamán;0752037994;0948715642;daniela43@example.net;Ambato;899,08;Su hijo tiene hipertensión
+Paola Ortiz;0912439064;0968176349;portiz@example.org;Manta;794,66;Llamar en la tarde
+José Jaramillo;1613937133;0943360100;jose70@example.org;Cuenca;307,00;Factura con RUC 2414153490001
+Nathaly Toapanta;2028864730;0937119006;ntoapanta@example.net;Ibarra;346,49;Entrega en oficina
+Pablo Cevallos;2326428915;0956013772;pablo.cevallos@example.com;Guayaquil;489,68;Cliente frecuente
+Paola Toapanta;;0977048684;ptoapanta@example.org;Loja;164,66;
+Iván Yánez;0812362010;0935821732;ivan.yanez@example.net;Ibarra;208,22;Factura con RUC 1344396526001
+Kevin Villacís;0138092747;;kvillacis@example.com;Riobamba;268,63;Su hijo tiene discapacidad visual
+Iván Bravo;2204832949;0983956215;ivan.bravo@example.org;Guayaquil;122,51;Llamar en la tarde
+Édison Córdova;2001019435;0964107338;edison83@example.net;Quito;620,58;Llamar en la tarde
+María Cajamarca;0812096683;0991729496;mcajamarca@example.org;Guayaquil;331,73;Cliente frecuente
+Belén Cevallos;1625897291;0988660526;bcevallos@example.org;Ambato;835,69;Pago puntual
+Sofía Peñafiel;1847218425;0982243927;sofia45@example.net;Ambato;451,13;Pago puntual
+Miguel Villacís;0809054901;0972488059;mvillacis@example.com;Cuenca;543,38;Factura con RUC 2031005933001
+Verónica Paredes;1035546504;;vparedes@example.net;Ibarra;763,32;Entrega en oficina
+Verónica Ruiz;;0927177657;veronica.ruiz@example.org;Ibarra;576,21;Llamar en la tarde
+Byron Yánez;0210353249;0913675342;byanez@example.org;Loja;140,41;Cliente frecuente
+Marco Muñoz;0426859039;0942525746;mmunoz@example.org;Riobamba;339,18;Cliente frecuente
+Fernanda Andrade;0734528169;0991793524;fandrade@example.com;Riobamba;878,46;Llamar en la tarde
+Gabriela Guamán;1712818093;0914988704;gabriela.guaman@example.net;Quito;395,36;Pago puntual
+Marco Peñafiel;1558413348;0968110253;marco.penafiel@example.org;Loja;701,27;Pago puntual
+Gabriela Naranjo;;0977044101;gnaranjo@example.net;Ambato;860,49;Factura con RUC 3046147462001
+Kevin Jaramillo;0451685135;0905892506;kevin.jaramillo@example.com;Guayaquil;331,76;Su hijo sufre depresión
+Jorge Cevallos;0547119420;0969767354;jorge8@example.org;Machala;376,27;Su hijo tiene discapacidad auditiva
+Mónica Morales;1438184051;0946501959;monica.morales@example.net;Guayaquil;865,63;
+Sofía Ruiz;0611770488;0970213323;sruiz@example.org;Ibarra;209,34;Cliente frecuente
+Paola Espinoza;1112079759;;paola40@example.com;Loja;231,73;Cliente frecuente
+Fernanda Bravo;;0955864433;fernanda94@example.org;Riobamba;573,16;Cliente frecuente
+Daniela Bravo;1126425956;0998312215;daniela.bravo@example.com;Loja;345,46;Entrega en oficina
+Jorge Vélez;2213379262;0956307283;jorge.velez@example.net;Cuenca;708,81;Factura con RUC 1820502852001
