@@ -103,3 +103,10 @@ def test_no_hay_solapes_ni_duplicados():
     for i, (a_ini, a_fin) in enumerate(rangos):
         for b_ini, b_fin in rangos[i + 1:]:
             assert a_fin <= b_ini or b_fin <= a_ini
+
+
+def test_vinculo_sensible_solo_en_la_misma_oracion():
+    def senales(texto):
+        return next(h.senales for h in detectar_reglas(texto) if h.categoria == "INFORMACION_SENSIBLE")
+    assert "vinculo:no" in senales("Mi celular es 0991234567. La diabetes es común.")
+    assert "vinculo:si" in senales("Mi madre tiene diabetes.")

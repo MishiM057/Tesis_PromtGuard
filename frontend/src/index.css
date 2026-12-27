@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Paleta neutra del diseño en Figma */
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-fondo: #f7f7f5;
+  --color-borde: #e4e4e0;
+  --color-texto: #1f1f1f;
+  --color-suave: #6b6b66;
+  --color-acento: #3f4a54;
+  --color-marcador: #ececea;
+  --color-alto: #f3e1de;
+  --color-alto-texto: #8a3b30;
+  --color-medio: #f4ecd8;
+  --color-medio-texto: #7a5a14;
+  --color-bajo: #e3ece4;
+  --color-bajo-texto: #3d5e43;
+  --color-nulo: #ececea;
+  --color-nulo-texto: #4a4a47;
+}
+
+body {
+  @apply bg-fondo text-texto antialiased;
+}

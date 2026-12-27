@@ -10,8 +10,10 @@ from __future__ import annotations
 
 import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
@@ -91,3 +93,10 @@ async def analizar_archivo_subido(respuesta: Response,
     except ErrorEntrada as error:
         raise HTTPException(status_code=422, detail=str(error)) from None
     return resultado.a_diccionario()
+
+
+# La página compilada (npm run build) se entrega desde la misma API: una sola dirección y sin CORS.
+# Va al final para que las rutas /api y /docs tengan prioridad.
+_PAGINA = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if _PAGINA.is_dir():
+    app.mount("/", StaticFiles(directory=_PAGINA, html=True), name="pagina")

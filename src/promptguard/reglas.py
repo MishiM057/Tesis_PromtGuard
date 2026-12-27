@@ -214,7 +214,7 @@ def _detectar_sensibles(texto: str, cfg: dict) -> list[Hallazgo]:
     for tipo, palabras in cfg["sensible"].items():
         for palabra in palabras:
             for m in re.finditer(_patron_palabra(palabra), texto, re.IGNORECASE):
-                vinculo = hay_palabra(texto, m.start(), m.end(), cfg["vinculo_sensible"])
+                vinculo = hay_palabra(texto, m.start(), m.end(), cfg["vinculo_sensible"], oracion=True)
                 senales = [f"tipo:{tipo}", "vinculo:si" if vinculo else "vinculo:no"]
                 resultados.append(_crear(texto, "INFORMACION_SENSIBLE", m.start(), m.end(),
                                          "MEDIA" if vinculo else "BAJA", vinculo, senales))

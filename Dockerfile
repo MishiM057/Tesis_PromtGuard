@@ -1,5 +1,12 @@
-# Imagen del prototipo PromptGuard Ecuador (backend). Construir:  docker build -t promptguard:0.3 .
-# Ejecutar:  docker run --rm -p 8000:8000 promptguard:0.3
+# Etapa 1: compilar la página web.
+FROM node:22-slim AS pagina
+WORKDIR /pagina
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+# Etapa 2: backend, modelo y página compilada.
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -18,6 +25,7 @@ RUN python descargar_modelo.py /app/modelos/ner
 
 COPY config/ config/
 COPY src/ src/
+COPY --from=pagina /pagina/dist frontend/dist
 
 # Sin descargas durante la ejecución.
 ENV PROMPTGUARD_MODELO=/app/modelos/ner \

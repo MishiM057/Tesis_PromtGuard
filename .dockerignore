@@ -7,3 +7,5 @@ tests/
 ejemplos/
 *.zip
 modelos/
+frontend/node_modules/
+frontend/dist/
