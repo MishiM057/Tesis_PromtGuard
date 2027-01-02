@@ -17,6 +17,7 @@ UMBRAL_NOMBRE = 0.80          # puntaje mínimo inicial para aceptar un nombre (
 UMBRAL_DESCARTE = 0.50        # por debajo de este valor el hallazgo se descarta (I6)
 MAX_TOKENS_VENTANA = 400      # tamaño de cada ventana; RoBERTa admite hasta 512 tokens
 SOLAPE_TOKENS = 50            # tokens compartidos entre ventanas consecutivas
+TAMANO_LOTE = 32              # textos cortos que el modelo procesa juntos en una sola pasada
 
 TRATAMIENTOS = {"sr", "sra", "srta", "ing", "dr", "dra", "lic", "abg", "msc", "phd", "don", "dona", "senor", "senora"}
 _FRASES_NOMBRE = ("me llamo", "mi nombre es", "soy", "se llama", "su nombre es")
@@ -79,6 +80,52 @@ class DetectorTransformers:
                 clave = (ent["entity_group"], desde + int(ent["start"]), desde + int(ent["end"]))
                 mejores[clave] = max(mejores.get(clave, 0.0), float(ent["score"]))  # sin duplicados entre ventanas
         return [EntidadNER(e, i, f, p) for (e, i, f), p in sorted(mejores.items(), key=lambda x: x[0][1])]
+
+    def detectar_lote(self, textos: list[str], tamano: int = TAMANO_LOTE) -> list[list[EntidadNER]]:
+        """Analiza muchos textos a la vez (las celdas de un archivo).
+
+        Los textos cortos van al modelo en grupos de 'tamano', ordenados por longitud para que cada grupo
+        tenga textos parecidos y se desperdicie poco relleno. Los largos siguen el camino por ventanas.
+        """
+        resultados: list[list[EntidadNER]] = [[] for _ in textos]
+        cortos = []
+        for i, texto in enumerate(textos):
+            if not any(c.isalpha() for c in texto):
+                continue
+            if len(texto.encode("utf-8")) <= self.max_tokens:
+                cortos.append(i)
+            else:
+                resultados[i] = self.detectar(texto)
+        cortos.sort(key=lambda i: len(textos[i]))
+        salidas = self._pipeline([textos[i] for i in cortos], batch_size=tamano) if cortos else []
+        if salidas and isinstance(salidas[0], dict):
+            salidas = [salidas]                   # con un solo texto, algunas versiones no devuelven lista de listas
+        for i, entidades in zip(cortos, salidas):
+            resultados[i] = [EntidadNER(e["entity_group"], int(e["start"]), int(e["end"]), float(e["score"]))
+                             for e in sorted(entidades, key=lambda e: e["start"])]
+        return resultados
+
+
+class DetectorPrecalculado:
+    """Guarda los resultados de un lote y los entrega como si se calcularan uno por uno.
+
+    Cada texto distinto se analiza una sola vez: en una tabla se repiten mucho ("Ciudad: Quito").
+    Si el detector no sabe trabajar por lotes (por ejemplo, el de pruebas), se llama texto por texto.
+    """
+
+    def __init__(self, detector: DetectorNER, textos: list[str]):
+        unicos = list(dict.fromkeys(textos))
+        if hasattr(detector, "detectar_lote"):
+            calculados = detector.detectar_lote(unicos)
+        else:
+            calculados = [detector.detectar(t) for t in unicos]
+        self._guardados = dict(zip(unicos, calculados))
+        self._detector = detector
+
+    def detectar(self, texto: str) -> list[EntidadNER]:
+        if texto in self._guardados:
+            return self._guardados[texto]
+        return self._detector.detectar(texto)
 
 
 def _etiqueta_base(etiqueta: str) -> str:

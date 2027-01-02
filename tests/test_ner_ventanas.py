@@ -45,3 +45,38 @@ def test_texto_corto_usa_una_sola_ventana():
 def test_texto_sin_letras_no_ejecuta_el_modelo():
     d = detector_falso()
     assert d.detectar("0102345675") == [] and d._pipeline.llamadas == 0
+
+
+# ---------- Análisis por lotes (celdas de un archivo) ----------
+
+class ModeloPorLotes(ModeloFalso):
+    """Como el pipeline real: acepta un texto o una lista de textos con batch_size."""
+
+    def __init__(self):
+        super().__init__()
+        self.lotes = 0
+
+    def __call__(self, texto, batch_size=None):
+        if isinstance(texto, list):
+            self.lotes += 1
+            return [ModeloFalso.__call__(self, t) for t in texto]
+        return ModeloFalso.__call__(self, texto)
+
+
+def test_lote_da_lo_mismo_que_uno_por_uno():
+    textos = ["Cliente: Mario Cevallos", "1234", "Quito", "Cliente: Mario Cevallos y Mario Cevallos"]
+    d = detector_falso(max_tokens=400)
+    d._pipeline = ModeloPorLotes()
+    assert d.detectar_lote(textos) == [d.detectar(t) for t in textos]
+
+
+def test_archivo_pasa_las_celdas_al_modelo_en_lotes():
+    from ayudas import crear_xlsx, leer_xlsx
+    from promptguard.archivos import analizar_archivo
+    filas = [["Cliente", "Ciudad"]] + [["Mario Cevallos", "Quito"]] * 100
+    d = detector_falso(max_tokens=400)
+    d._pipeline = ModeloPorLotes()
+    r = analizar_archivo(crear_xlsx({"Hoja1": filas}), "clientes.xlsx", modo="hibrido", detector_ner=d)
+    assert d._pipeline.lotes == 1                 # una sola llamada para las 200 celdas
+    assert d._pipeline.llamadas == 2 + 2          # 2 del encabezado + 2 textos distintos dentro del lote
+    assert all(f[0] == "[NOMBRE]" for f in leer_xlsx(r.contenido)["Hoja1"][1:])

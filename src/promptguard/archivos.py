@@ -22,7 +22,7 @@ from .contexto import normalizar
 from .enmascaramiento import asignar_marcadores, proteger_texto
 from .modelos import CONFIANZA, Hallazgo
 from .motor import ErrorEntrada, detectar_hallazgos, hallazgo_a_diccionario, validar_modo
-from .ner import DetectorNER
+from .ner import DetectorNER, DetectorPrecalculado
 from .reglas import cargar_config
 from .riesgo import advertencias, alerta_volumen, asignar_niveles, nivel_global
 
@@ -117,6 +117,10 @@ def _es_encabezado(valores: list[str | None]) -> bool:
     return bool(textos) and not any(re.search(r"\d|@", v) for v in textos)
 
 
+def _prefijo(encabezado: str | None) -> str:
+    return f"{encabezado.strip()}: " if encabezado else ""
+
+
 def _analizar_celda(celda: _Celda, encabezado: str | None, tipo_col: str | None, modo: str,
                     detector: DetectorNER | None, cfg: dict, enmascarar_entidades: bool,
                     tipo_archivo: str) -> list[Hallazgo]:
@@ -125,7 +129,7 @@ def _analizar_celda(celda: _Celda, encabezado: str | None, tipo_col: str | None,
     Se antepone "Encabezado: " al valor, para que las reglas y el NER vean la palabra de contexto,
     y luego se descartan los hallazgos del propio encabezado y se corrigen las posiciones.
     """
-    prefijo = f"{encabezado.strip()}: " if encabezado else ""
+    prefijo = _prefijo(encabezado)
     n = len(prefijo)
     ubicacion = {"tipo": tipo_archivo, "hoja": celda.hoja, "fila": celda.fila,
                  "columna": get_column_letter(celda.columna),
@@ -179,6 +183,11 @@ def _analizar_hoja(nombre: str, filas: list[list[_Celda | None]], modo: str, det
             else:
                 revisada = k
     tipos = {col: tipo_columna(enc, cfg) for col, enc in encabezados.items()}
+    if detector is not None and modo != "reglas":
+        # Todas las celdas de la hoja pasan por el modelo de una vez, en lotes, antes de recorrerlas.
+        detector = DetectorPrecalculado(detector, [
+            _prefijo(encabezados.get(c.columna)) + c.texto
+            for i, fila in enumerate(filas) if not (i == k and hay_encabezado) for c in fila if c])
     for i, fila in enumerate(filas):
         if i == k and hay_encabezado:
             continue
