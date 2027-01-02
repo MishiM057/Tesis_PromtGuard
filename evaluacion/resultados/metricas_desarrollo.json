@@ -18,16 +18,16 @@
     },
     "CEDULA": {
       "correctos": 22,
-      "predichos": 26,
+      "predichos": 22,
       "estricto": {
-        "precision": 0.8462,
+        "precision": 1.0,
         "exhaustividad": 1.0,
-        "f1": 0.9167
+        "f1": 1.0
       },
       "relajado": {
-        "precision": 0.8462,
+        "precision": 1.0,
         "exhaustividad": 1.0,
-        "f1": 0.9167
+        "f1": 1.0
       }
     },
     "RUC": {
@@ -76,28 +76,28 @@
       "correctos": 15,
       "predichos": 15,
       "estricto": {
-        "precision": 0.9333,
-        "exhaustividad": 0.9333,
-        "f1": 0.9333
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "f1": 1.0
       },
       "relajado": {
-        "precision": 0.9333,
-        "exhaustividad": 0.9333,
-        "f1": 0.9333
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "f1": 1.0
       }
     },
     "DATO_FINANCIERO": {
       "correctos": 17,
-      "predichos": 16,
+      "predichos": 17,
       "estricto": {
-        "precision": 0.9375,
-        "exhaustividad": 0.8824,
-        "f1": 0.9091
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "f1": 1.0
       },
       "relajado": {
-        "precision": 0.9375,
-        "exhaustividad": 0.8824,
-        "f1": 0.9091
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "f1": 1.0
       }
     },
     "CREDENCIAL": {
@@ -116,37 +116,37 @@
     },
     "INFORMACION_SENSIBLE": {
       "correctos": 22,
-      "predichos": 12,
+      "predichos": 22,
       "estricto": {
-        "precision": 0.6667,
-        "exhaustividad": 0.3636,
-        "f1": 0.4706
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "f1": 1.0
       },
       "relajado": {
         "precision": 1.0,
-        "exhaustividad": 0.5455,
-        "f1": 0.7059
+        "exhaustividad": 1.0,
+        "f1": 1.0
       }
     },
     "TOTAL": {
       "correctos": 242,
-      "predichos": 160,
+      "predichos": 167,
       "estricto": {
-        "precision": 0.9375,
-        "exhaustividad": 0.6198,
-        "f1": 0.7463
+        "precision": 1.0,
+        "exhaustividad": 0.6901,
+        "f1": 0.8166
       },
       "relajado": {
-        "precision": 0.9625,
-        "exhaustividad": 0.6364,
-        "f1": 0.7662
+        "precision": 1.0,
+        "exhaustividad": 0.6901,
+        "f1": 0.8166
       },
-      "tasa_fuga": 0.3678
+      "tasa_fuga": 0.3099
     },
-    "negativos_modificados": "1/24",
+    "negativos_modificados": "0/24",
     "tiempos": {
       "mediana_ms": 0.4,
-      "p95_ms": 0.7
+      "p95_ms": 0.8
     }
   },
   "archivos_reglas": {
@@ -166,16 +166,16 @@
     },
     "CEDULA": {
       "correctos": 495,
-      "predichos": 504,
+      "predichos": 496,
       "estricto": {
-        "precision": 0.9821,
+        "precision": 0.998,
         "exhaustividad": 1.0,
-        "f1": 0.991
+        "f1": 0.999
       },
       "relajado": {
-        "precision": 0.9821,
+        "precision": 0.998,
         "exhaustividad": 1.0,
-        "f1": 0.991
+        "f1": 0.999
       }
     },
     "RUC": {
@@ -222,16 +222,16 @@
     },
     "CONTACTO": {
       "correctos": 492,
-      "predichos": 483,
+      "predichos": 491,
       "estricto": {
         "precision": 1.0,
-        "exhaustividad": 0.9817,
-        "f1": 0.9908
+        "exhaustividad": 0.998,
+        "f1": 0.999
       },
       "relajado": {
         "precision": 1.0,
-        "exhaustividad": 0.9817,
-        "f1": 0.9908
+        "exhaustividad": 0.998,
+        "f1": 0.999
       }
     },
     "DATO_FINANCIERO": {
@@ -264,37 +264,37 @@
     },
     "INFORMACION_SENSIBLE": {
       "correctos": 335,
-      "predichos": 20,
+      "predichos": 321,
       "estricto": {
-        "precision": 0.55,
-        "exhaustividad": 0.0328,
-        "f1": 0.062
+        "precision": 1.0,
+        "exhaustividad": 0.9582,
+        "f1": 0.9787
       },
       "relajado": {
         "precision": 1.0,
-        "exhaustividad": 0.0597,
-        "f1": 0.1127
+        "exhaustividad": 0.9582,
+        "f1": 0.9787
       }
     },
     "TOTAL": {
       "correctos": 3593,
-      "predichos": 2205,
+      "predichos": 2506,
       "estricto": {
-        "precision": 0.9918,
-        "exhaustividad": 0.6087,
-        "f1": 0.7544
+        "precision": 0.9996,
+        "exhaustividad": 0.6972,
+        "f1": 0.8214
       },
       "relajado": {
-        "precision": 0.9959,
-        "exhaustividad": 0.6112,
-        "f1": 0.7575
+        "precision": 0.9996,
+        "exhaustividad": 0.6972,
+        "f1": 0.8214
       },
-      "tasa_fuga": 0.3888
+      "tasa_fuga": 0.3025
     },
     "estructura_conservada": "20/20",
     "tiempos": {
-      "mediana_ms": 38.4,
-      "p95_ms": 136.8
+      "mediana_ms": 22.3,
+      "p95_ms": 141.4
     }
   },
   "prompts_ner": {
@@ -329,8 +329,8 @@
     },
     "negativos_modificados": "0/24",
     "tiempos": {
-      "mediana_ms": 72.3,
-      "p95_ms": 98.2
+      "mediana_ms": 70.1,
+      "p95_ms": 91.8
     }
   },
   "archivos_ner": {
@@ -365,8 +365,8 @@
     },
     "estructura_conservada": "20/20",
     "tiempos": {
-      "mediana_ms": 5650.2,
-      "p95_ms": 40150.7
+      "mediana_ms": 5457.1,
+      "p95_ms": 40644.9
     }
   },
   "prompts_hibrido": {
@@ -386,16 +386,16 @@
     },
     "CEDULA": {
       "correctos": 22,
-      "predichos": 26,
+      "predichos": 22,
       "estricto": {
-        "precision": 0.8462,
+        "precision": 1.0,
         "exhaustividad": 1.0,
-        "f1": 0.9167
+        "f1": 1.0
       },
       "relajado": {
-        "precision": 0.8462,
+        "precision": 1.0,
         "exhaustividad": 1.0,
-        "f1": 0.9167
+        "f1": 1.0
       }
     },
     "RUC": {
@@ -444,28 +444,28 @@
       "correctos": 15,
       "predichos": 15,
       "estricto": {
-        "precision": 0.9333,
-        "exhaustividad": 0.9333,
-        "f1": 0.9333
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "f1": 1.0
       },
       "relajado": {
-        "precision": 0.9333,
-        "exhaustividad": 0.9333,
-        "f1": 0.9333
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "f1": 1.0
       }
     },
     "DATO_FINANCIERO": {
       "correctos": 17,
-      "predichos": 16,
+      "predichos": 17,
       "estricto": {
-        "precision": 0.9375,
-        "exhaustividad": 0.8824,
-        "f1": 0.9091
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "f1": 1.0
       },
       "relajado": {
-        "precision": 0.9375,
-        "exhaustividad": 0.8824,
-        "f1": 0.9091
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "f1": 1.0
       }
     },
     "CREDENCIAL": {
@@ -484,37 +484,37 @@
     },
     "INFORMACION_SENSIBLE": {
       "correctos": 22,
-      "predichos": 12,
+      "predichos": 22,
       "estricto": {
-        "precision": 0.6667,
-        "exhaustividad": 0.3636,
-        "f1": 0.4706
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "f1": 1.0
       },
       "relajado": {
         "precision": 1.0,
-        "exhaustividad": 0.5455,
-        "f1": 0.7059
+        "exhaustividad": 1.0,
+        "f1": 1.0
       }
     },
     "TOTAL": {
       "correctos": 242,
-      "predichos": 235,
+      "predichos": 242,
       "estricto": {
-        "precision": 0.9574,
-        "exhaustividad": 0.9298,
-        "f1": 0.9434
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "f1": 1.0
       },
       "relajado": {
-        "precision": 0.9745,
-        "exhaustividad": 0.9463,
-        "f1": 0.9602
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "f1": 1.0
       },
-      "tasa_fuga": 0.0579
+      "tasa_fuga": 0.0
     },
-    "negativos_modificados": "1/24",
+    "negativos_modificados": "0/24",
     "tiempos": {
-      "mediana_ms": 79.3,
-      "p95_ms": 101.3
+      "mediana_ms": 77.3,
+      "p95_ms": 105.8
     }
   },
   "archivos_hibrido": {
@@ -534,16 +534,16 @@
     },
     "CEDULA": {
       "correctos": 495,
-      "predichos": 504,
+      "predichos": 496,
       "estricto": {
-        "precision": 0.9821,
+        "precision": 0.998,
         "exhaustividad": 1.0,
-        "f1": 0.991
+        "f1": 0.999
       },
       "relajado": {
-        "precision": 0.9821,
+        "precision": 0.998,
         "exhaustividad": 1.0,
-        "f1": 0.991
+        "f1": 0.999
       }
     },
     "RUC": {
@@ -590,16 +590,16 @@
     },
     "CONTACTO": {
       "correctos": 492,
-      "predichos": 483,
+      "predichos": 491,
       "estricto": {
         "precision": 1.0,
-        "exhaustividad": 0.9817,
-        "f1": 0.9908
+        "exhaustividad": 0.998,
+        "f1": 0.999
       },
       "relajado": {
         "precision": 1.0,
-        "exhaustividad": 0.9817,
-        "f1": 0.9908
+        "exhaustividad": 0.998,
+        "f1": 0.999
       }
     },
     "DATO_FINANCIERO": {
@@ -632,37 +632,37 @@
     },
     "INFORMACION_SENSIBLE": {
       "correctos": 335,
-      "predichos": 20,
+      "predichos": 335,
       "estricto": {
-        "precision": 0.55,
-        "exhaustividad": 0.0328,
-        "f1": 0.062
+        "precision": 1.0,
+        "exhaustividad": 1.0,
+        "f1": 1.0
       },
       "relajado": {
         "precision": 1.0,
-        "exhaustividad": 0.0597,
-        "f1": 0.1127
+        "exhaustividad": 1.0,
+        "f1": 1.0
       }
     },
     "TOTAL": {
       "correctos": 3593,
-      "predichos": 3360,
+      "predichos": 3675,
       "estricto": {
-        "precision": 0.9506,
-        "exhaustividad": 0.889,
-        "f1": 0.9187
+        "precision": 0.9595,
+        "exhaustividad": 0.9814,
+        "f1": 0.9703
       },
       "relajado": {
-        "precision": 0.9667,
-        "exhaustividad": 0.904,
-        "f1": 0.9343
+        "precision": 0.9717,
+        "exhaustividad": 0.9939,
+        "f1": 0.9827
       },
-      "tasa_fuga": 0.1085
+      "tasa_fuga": 0.0184
     },
     "estructura_conservada": "20/20",
     "tiempos": {
-      "mediana_ms": 6126.5,
-      "p95_ms": 42898.7
+      "mediana_ms": 5816.3,
+      "p95_ms": 48050.6
     }
   }
 }

@@ -110,3 +110,34 @@ def test_vinculo_sensible_solo_en_la_misma_oracion():
         return next(h.senales for h in detectar_reglas(texto) if h.categoria == "INFORMACION_SENSIBLE")
     assert "vinculo:no" in senales("Mi celular es 0991234567. La diabetes es común.")
     assert "vinculo:si" in senales("Mi madre tiene diabetes.")
+
+
+# ---------- Calibración con el grupo de desarrollo ----------
+
+def test_sensible_gana_el_termino_mas_largo():
+    h = detectar_reglas("Mi hermano tiene discapacidad visual.")
+    assert [(x.categoria, x.fragmento) for x in h] == [("INFORMACION_SENSIBLE", "discapacidad visual")]
+
+
+def test_sensible_con_es_antes_tiene_vinculo():
+    assert resumen("Su vecino es indígena.") == [("INFORMACION_SENSIBLE", "MEDIA")]
+    assert resumen("La diabetes es una enfermedad crónica.") == [("INFORMACION_SENSIBLE", "BAJA")]
+
+
+def test_cuenta_que_cumple_modulo10_no_es_cedula():
+    assert resumen("Deposita en la cuenta de ahorros 0102345675.") == [("DATO_FINANCIERO", "MEDIA")]
+    assert resumen("Mi cédula es 0102345675 y mi cuenta 2200456789.") == [("CEDULA", "ALTA"), ("DATO_FINANCIERO", "MEDIA")]
+
+
+def test_contexto_de_cuenta_y_cedula_no_cruza_oraciones():
+    assert resumen("Deposita en la cuenta 2200456789. El pedido 6846537187 llegó incompleto.") == [
+        ("DATO_FINANCIERO", "MEDIA")]
+    assert resumen("Mi cédula es 0102345675. El pedido 0102345678 llegó.") == [("CEDULA", "ALTA")]
+
+
+def test_telefono_con_guiones_no_es_cedula():
+    assert resumen("Comunícate con Rosa al 091-234-5675.") == [("CONTACTO", "MEDIA")]
+
+
+def test_numeros_dentro_de_un_identificador_no_son_telefono():
+    assert resumen("El identificador es 1db84d2f-6b73-4c3e-aa33-a1d052763238.") == []

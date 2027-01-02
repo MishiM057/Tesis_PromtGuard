@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "cedula": ["cedula", "ci", "identificacion", "identidad"],
   "ruc": ["ruc"],
   "telefono": ["telefono", "tel", "celular", "cel", "movil", "whatsapp", "llamame", "llamar"],
@@ -7,10 +7,22 @@
   "cuenta": ["cuenta", "cuentas", "ahorros", "corriente", "iban", "cta"],
   "pasaporte": ["pasaporte", "passport"],
   "credenciales": ["contraseña", "contrasena", "clave", "password", "pwd", "token", "api_key", "apikey", "secret"],
-  "vinculo_sensible": ["tiene", "padece", "diagnosticado", "diagnosticada", "paciente", "sufre", "mi", "su"],
+  "vinculo_sensible": ["tiene", "padece", "sufre", "vive", "es", "esta", "mi", "su", "paciente",
+                       "diagnostico", "diagnosticado", "diagnosticada"],
   "sensible": {
-    "salud": ["diabetes", "cancer", "VIH", "depresion", "embarazo", "discapacidad"],
-    "religion": ["catolico", "evangelico", "musulman", "judio"],
-    "orientacion_sexual": ["homosexual", "gay", "lesbiana", "bisexual"]
+    "salud": ["diabetes", "hipertension", "cancer", "VIH", "sida", "depresion", "ansiedad", "epilepsia", "asma",
+              "tuberculosis", "hepatitis", "esquizofrenia", "trastorno bipolar", "autismo", "alzheimer", "parkinson",
+              "insuficiencia renal", "embarazo", "embarazada", "discapacidad", "discapacidad visual",
+              "discapacidad auditiva", "discapacidad fisica", "discapacidad intelectual"],
+    "etnia": ["indigena", "afroecuatoriano", "afroecuatoriana", "montubio", "montubia"],
+    "religion": ["catolico", "catolica", "evangelico", "evangelica", "musulman", "musulmana", "judio", "judia",
+                 "testigo de jehova", "ateo", "atea"],
+    "filiacion_politica": ["militante", "militante de un partido politico", "afiliado a un partido politico",
+                           "afiliada a un partido politico"],
+    "pasado_judicial": ["antecedentes penales", "antecedentes judiciales", "privado de libertad", "privada de libertad"],
+    "condicion_migratoria": ["situacion migratoria irregular", "indocumentado", "indocumentada", "refugiado",
+                             "refugiada", "solicitante de asilo"],
+    "orientacion_sexual": ["homosexual", "gay", "lesbiana", "bisexual"],
+    "identidad_genero": ["transgenero", "transexual", "persona trans", "no binario", "no binaria"]
   }
 }

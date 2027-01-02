@@ -174,3 +174,22 @@ def test_e9_demasiadas_hojas():
 def test_nombre_con_ruta_se_ignora():
     r = analizar_archivo(b"a,b\n", "C:\\carpeta\\..\\datos.csv", modo="reglas")
     assert r.nombre_salida == "datos_protegido.csv"
+
+
+# ---------- Calibración: información sensible en tablas ----------
+
+def test_encabezado_diagnostico_vincula_el_dato_de_salud():
+    libro = crear_xlsx({"Pacientes": [["Paciente", "Diagnóstico"], ["Sin nombre", "hipertensión"]]})
+    hoja = leer_xlsx(analizar_archivo(libro, "pacientes.xlsx", modo="reglas").contenido)["Pacientes"]
+    assert hoja[1][1] == "[INFORMACION_SENSIBLE]"
+
+
+def test_sin_encabezado_la_fila_con_cedula_vincula_el_dato_sensible():
+    libro = crear_xlsx({"Hoja1": [["Ana Torres", CED1, "diabetes"], ["Informe anual", None, "diabetes"]]})
+    r = analizar_archivo(libro, "datos.xlsx", modo="reglas")
+    assert leer_xlsx(r.contenido)["Hoja1"] == [
+        ["Ana Torres", "[CEDULA]", "[INFORMACION_SENSIBLE]"],
+        ["Informe anual", None, "diabetes"],             # sin persona en la fila: término informativo
+    ]
+    sensible = next(h for h in r.hallazgos if h["categoria"] == "INFORMACION_SENSIBLE")
+    assert sensible["revisar"] is True

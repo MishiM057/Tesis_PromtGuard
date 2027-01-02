@@ -3,9 +3,10 @@ from __future__ import annotations
 
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 
-from .contexto import hay_palabra, normalizar
+from .contexto import hay_palabra, normalizar, palabras_alrededor
 from .modelos import CONFIANZA, Hallazgo
 from .validadores import (
     UMBRAL_ENTROPIA,
@@ -21,7 +22,7 @@ from .validadores import (
 RUTA_CONFIG = Path(__file__).resolve().parents[2] / "config" / "reglas.json"
 
 _CORREO = re.compile(r"(?<![\w.+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}(?![\w-])")
-_TELEFONO = re.compile(r"(?<![\d+])(?:\+593[ .-]?|0)(?:9(?:[ .-]?\d){8}|[2-7](?:[ .-]?\d){7})(?!\d)")
+_TELEFONO = re.compile(r"(?<![\w+])(?:\+593[ .-]?|0)(?:9(?:[ .-]?\d){8}|[2-7](?:[ .-]?\d){7})(?!\d)")
 _RUC = re.compile(r"(?<!\d)\d{13}(?!\d)")
 _CEDULA = re.compile(r"(?<![\d-])\d{9}-?\d(?!\d)")
 _NUMERO_LARGO = re.compile(r"(?<![\d-])(?:\d[ -]?){12,18}\d(?!\d)")
@@ -122,7 +123,7 @@ def _detectar_telefonos(texto: str, cfg: dict) -> list[Hallazgo]:
         inicio, fin = m.start(), m.end()
         fragmento = m.group(0)
         digitos = solo_digitos(fragmento)
-        if not fragmento.startswith("+") and len(digitos) == 10 and digitos.startswith("09"):
+        if re.fullmatch(r"09\d{7}-?\d", fragmento):         # escrito como una cédula: puede ser cualquiera de los dos
             resultados.append(_resolver_movil_o_cedula(texto, inicio, fin, digitos, cfg))
             continue
         ctx_telefono = hay_palabra(texto, inicio, fin, cfg["telefono"])
@@ -163,8 +164,12 @@ def _detectar_cedulas(texto: str, cfg: dict) -> list[Hallazgo]:
     resultados: list[Hallazgo] = []
     for m in _CEDULA.finditer(texto):
         digitos = solo_digitos(m.group(0))
-        ctx_cedula = hay_palabra(texto, m.start(), m.end(), cfg["cedula"])
-        if es_cedula_valida(digitos):
+        ctx_cedula = hay_palabra(texto, m.start(), m.end(), cfg["cedula"], oracion=True)
+        ctx_cuenta = hay_palabra(texto, m.start(), m.end(), cfg["cuenta"], oracion=True)
+        valida = es_cedula_valida(digitos)
+        if ctx_cuenta and not (valida and ctx_cedula):
+            continue                              # es una cuenta bancaria, aunque por azar cumpla el módulo 10
+        if valida:
             senales = ["modulo10"] + (["palabra:cedula"] if ctx_cedula else [])
             resultados.append(_crear(texto, "CEDULA", m.start(), m.end(), "ALTA", True, senales))
         elif ctx_cedula:
@@ -195,7 +200,7 @@ def _detectar_pasaportes(texto: str, cfg: dict) -> list[Hallazgo]:
 def _detectar_cuentas(texto: str, cfg: dict) -> list[Hallazgo]:
     resultados: list[Hallazgo] = []
     for m in _CUENTA.finditer(texto):
-        if hay_palabra(texto, m.start(), m.end(), cfg["cuenta"]):
+        if hay_palabra(texto, m.start(), m.end(), cfg["cuenta"], oracion=True):
             resultados.append(_crear(texto, "DATO_FINANCIERO", m.start(), m.end(), "MEDIA", False,
                                      ["palabra:cuenta", "sin_validador"]))
     return resultados
@@ -210,12 +215,28 @@ def _patron_palabra(palabra: str) -> str:
 
 
 def _detectar_sensibles(texto: str, cfg: dict) -> list[Hallazgo]:
+    """Términos del diccionario, buscados con un solo patrón que prueba primero los más largos
+    (así "discapacidad visual" gana a "discapacidad").
+
+    Hay vínculo con una persona si antes del término, en la misma oración, aparece un verbo o posesivo
+    como "tiene", "es" o "mi". Se mira solo hacia atrás porque en español el verbo va antes del atributo
+    ("Ana es católica"), mientras que en "La diabetes es una enfermedad" el "es" viene después.
+    """
+    patron, tipos, vinculos = _diccionario_sensible(
+        tuple((t, tuple(lista)) for t, lista in cfg["sensible"].items()), tuple(cfg["vinculo_sensible"]))
     resultados: list[Hallazgo] = []
-    for tipo, palabras in cfg["sensible"].items():
-        for palabra in palabras:
-            for m in re.finditer(_patron_palabra(palabra), texto, re.IGNORECASE):
-                vinculo = hay_palabra(texto, m.start(), m.end(), cfg["vinculo_sensible"], oracion=True)
-                senales = [f"tipo:{tipo}", "vinculo:si" if vinculo else "vinculo:no"]
-                resultados.append(_crear(texto, "INFORMACION_SENSIBLE", m.start(), m.end(),
-                                         "MEDIA" if vinculo else "BAJA", vinculo, senales))
+    for m in patron.finditer(texto):
+        antes, _ = palabras_alrededor(texto, m.start(), m.end(), oracion=True)
+        vinculo = bool(vinculos & set(antes))
+        senales = [f"tipo:{tipos[normalizar(m.group(0))]}", "vinculo:si" if vinculo else "vinculo:no"]
+        resultados.append(_crear(texto, "INFORMACION_SENSIBLE", m.start(), m.end(),
+                                 "MEDIA" if vinculo else "BAJA", vinculo, senales))
     return resultados
+
+
+@lru_cache(maxsize=4)
+def _diccionario_sensible(sensible: tuple, vinculo: tuple) -> tuple[re.Pattern, dict[str, str], set[str]]:
+    """Arma el patrón una sola vez por configuración; en un archivo se reutiliza en miles de celdas."""
+    tipos = {normalizar(p): t for t, lista in sensible for p in lista}
+    patron = re.compile("|".join(_patron_palabra(p) for p in sorted(tipos, key=len, reverse=True)), re.IGNORECASE)
+    return patron, tipos, {normalizar(p) for p in vinculo}

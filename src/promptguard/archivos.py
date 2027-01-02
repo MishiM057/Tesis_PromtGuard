@@ -34,6 +34,7 @@ LIMITE_DESCOMPRIMIDO = 50 * 1024 * 1024   # 50 MB, contra archivos diseñados pa
 FILAS_VISTA_PREVIA = 20
 
 IDENTIFICADORES = {"CEDULA", "RUC", "PASAPORTE"}
+PERSONALES = {"NOMBRE", "CEDULA", "PASAPORTE", "CORREO", "CONTACTO"}      # identifican a una persona en su fila
 _SUBIR = {"BAJA": "MEDIA", "MEDIA": "ALTA", "ALTA": "ALTA"}
 
 
@@ -188,7 +189,21 @@ def _analizar_hoja(nombre: str, filas: list[list[_Celda | None]], modo: str, det
                 celda.hallazgos = _analizar_celda(celda, encabezados.get(celda.columna), tipos.get(celda.columna),
                                                   modo, detector, cfg, enmascarar_entidades, tipo_archivo)
             celdas.append(celda)
+    _vincular_por_fila(celdas)
     return celdas, hay_encabezado
+
+
+def _vincular_por_fila(celdas: list[_Celda]) -> None:
+    """Un término sensible sin vínculo pasa a ser dato personal si su fila identifica a una persona
+    (por ejemplo, "diabetes" en la fila de un paciente con su cédula). Se oculta y se marca para revisar."""
+    con_persona = {c.fila for c in celdas for h in c.hallazgos if h.enmascarar and h.categoria in PERSONALES}
+    for c in celdas:
+        if c.fila in con_persona:
+            c.hallazgos = [replace(h, certeza="MEDIA", confianza=CONFIANZA["MEDIA"], validado=True,
+                                   enmascarar=True, revisar=True,
+                                   senales=[s for s in h.senales if s != "vinculo:no"] + ["vinculo:fila"])
+                           if h.categoria == "INFORMACION_SENSIBLE" and "vinculo:no" in h.senales else h
+                           for h in c.hallazgos]
 
 
 # ----------------------------------------------------------------------------------------------
